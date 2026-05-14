@@ -936,11 +936,11 @@ namespace sibr {
 		}
 
 		uint getModeIndice() const {
-			uint mode, mode_size = 0;
-			for (const auto & [key, val] : bins) {
-				if (val > mode_size) {
-					mode_size = val;
-					mode = key;
+			uint mode = 0, mode_size = 0;
+			for (uint bin = 0; bin < bins.size(); ++bin) {
+				if (bins[bin] > mode_size) {
+					mode_size = bins[bin];
+					mode = bin;
 				}
 			}
 			return mode;
